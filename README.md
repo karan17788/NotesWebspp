@@ -1,46 +1,76 @@
-# Notely — Full Stack Notes App
+# Notely
 
-A responsive notes app with a React frontend, Express API, and MongoDB storage.
+A responsive full-stack notes application for creating, organizing, searching, and managing personal notes.
 
-## What's included
-- `notesapp/` — Express API, authentication, and Mongoose models for users and notes.
-- `frontend/` — React + Vite app with login, registration, note management, search, categories, and responsive layout.
-- Notes are saved in MongoDB in the `notes` collection and associated with the signed-in user.
-- Existing browser-stored notes are imported into MongoDB at sign-in if that user's database has no notes yet.
-- `render.yaml` — Render Blueprint for deploying the API and frontend together.
+**Built with:** React, Vite, Node.js, Express, MongoDB, Mongoose, JWT authentication
 
-## Deploy frontend on Netlify and backend on Render
+## Why I built it
 
-1. Make sure MongoDB Atlas accepts connections from Render and that the Atlas database user credentials are current.
-2. Deploy the `notesapp/` service on Render from `render.yaml`. Set `MONGO_URI` to the connection string only (starting with `mongodb+srv://`); do not include `MONGO_URI=` or quotes, and never commit it. Render generates `JWT_SECRET`.
-3. Deploy the frontend on Netlify using the repository root configuration in `netlify.toml`. Set the Netlify build environment variable `VITE_API_BASE_URL` to `https://noteswebspp-karan17788-api.onrender.com`.
-4. Ensure the Render API's `CORS_ORIGIN` includes the frontend origin (`https://noteswebspp-karan17788-frontend.onrender.com`; add `https://notely-noteswebspp-karan17788.netlify.app` too if using the Netlify copy).
-5. Check the API health endpoint at `/health`, then register and sign in on the Netlify site.
+I built Notely to practice the complete flow of a user-focused web application: registration, authentication, protected data, CRUD operations, search, categories, responsive UI, and deployment.
 
-The free Render backend can sleep after inactivity, so its first request after a pause may take longer.
+## Main features
 
-## Run locally on Windows
+- User registration and login
+- Authenticated note creation, editing, deletion, and retrieval
+- Search and category-based organization
+- Responsive React interface
+- MongoDB persistence with notes associated with the signed-in user
+- Import of existing browser-stored notes when an account has no database notes
+- Separate frontend and API deployment configuration
+- Health-check endpoint for the backend
 
-### 1. Configure and run the backend
-Create `notesapp\.env` with your MongoDB connection string:
+## Architecture
 
 ```text
-MONGO_URI=YOUR_MONGODB_CONNECTION_STRING
-JWT_SECRET=YOUR_LONG_RANDOM_SECRET
+frontend/  React and Vite user interface
+notesapp/  Express API, authentication, and Mongoose models
+MongoDB    Users and notes
 ```
 
-Never commit or share the real `.env` file. Install dependencies and start the API:
+The frontend communicates with the Express API through the configured API base URL. The backend uses JWT authentication and stores each user’s notes in MongoDB.
+
+## Repository structure
+
+```text
+frontend/                React frontend and Vite configuration
+notesapp/                Express API, models, auth, and server configuration
+render.yaml              Backend deployment blueprint
+netlify.toml             Frontend deployment configuration
+```
+
+## Run locally
+
+### Requirements
+
+- Node.js 20.19 or newer
+- MongoDB Atlas or a local MongoDB instance
+- npm
+
+### Start the backend
 
 ```powershell
 cd notesapp
 npm install
+```
+
+Create `notesapp/.env`:
+
+```text
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_secret
+```
+
+Start the API:
+
+```powershell
 npm run server
 ```
 
-The backend runs on `http://localhost:8080`.
+The backend normally runs on `http://localhost:8080`.
 
-### 2. Run the frontend
-Open a second PowerShell terminal:
+### Start the frontend
+
+In a second terminal:
 
 ```powershell
 cd frontend
@@ -48,10 +78,31 @@ npm install
 npm run dev
 ```
 
-Open the Vite URL printed in the terminal, usually `http://localhost:5173`. The development proxy forwards API requests to the local backend.
+Open the Vite URL shown in the terminal. Configure the frontend API base URL according to the Vite configuration before using a separately deployed backend.
 
-## Notes
-- Register an account first, then sign in.
-- Keep the backend terminal running while using the app.
-- The browser keeps a local copy for convenience, but MongoDB is the source of truth for notes.
-- Existing login tokens are cleared if the backend rejects them; sign in again to continue.
+## Deployment
+
+The repository contains Render and Netlify configuration. The backend requires a private MongoDB connection string and JWT secret. The frontend requires a public API base URL pointing to the deployed backend.
+
+The free Render plan may sleep after inactivity, so the first request after a pause can take longer.
+
+## Security notes
+
+- Never commit `.env` files or database credentials.
+- Use a long random JWT secret in every deployed environment.
+- Use a separate database for development and production.
+- Do not use real private notes or personal data in a public demo.
+- Review CORS settings before deployment.
+
+## Future improvements
+
+- Add automated authentication and API tests.
+- Add note sharing with explicit permissions.
+- Add pagination for large note collections.
+- Add export formats beyond JSON.
+- Add a public demo with isolated sample data.
+
+## Links
+
+- Repository: https://github.com/karan17788/NotesWebspp
+- Profile: https://github.com/karan17788
